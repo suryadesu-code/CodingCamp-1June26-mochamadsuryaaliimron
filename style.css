@@ -41,6 +41,22 @@
   --transition: 0.2s ease;
 }
 
+body.light-theme {
+  --color-bg:            #f4f6f9;
+  --color-surface:       #ffffff;
+  --color-widget-clock:  #e3ebf7;
+  --color-widget-todo:   #ebf0fa;
+  --color-widget-timer:  #eef2f7;
+  --color-widget-links:  #e8eef5;
+  --color-accent:        #3f51b5;
+  --color-accent-hover:  #303f9f;
+  --color-text:          #2c3e50;
+  --color-text-muted:    #7f8c8d;
+  --color-border:        #cfd8dc;
+  --color-error:         #d32f2f;
+  --color-success:       #388e3c;
+}
+
 /* ============================================================
    Reset / Base
    ============================================================ */
@@ -60,6 +76,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ============================================================
@@ -87,6 +104,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 /* Each widget gets a visually distinct background */
@@ -139,7 +157,7 @@ input[type="number"] {
   color: var(--color-text);
   font-size: var(--font-size-body);
   outline: none;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), background-color 0.3s ease, color 0.3s ease;
 }
 
 input[type="text"]:focus,
@@ -157,7 +175,7 @@ button {
   border-radius: var(--radius-sm);
   font-size: var(--font-size-body);
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: background-color var(--transition), color 0.3s ease;
 }
 
 button:hover:not(:disabled) {
@@ -365,4 +383,86 @@ button:disabled {
     max-height: none;
     overflow: visible;
   }
+}
+
+/* ============================================================
+   Theme Toggle Floating Button
+   ============================================================ */
+.theme-toggle {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  background-color: var(--color-border);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle-icon {
+  font-size: 18px;
+  user-select: none;
+}
+
+/* ============================================================
+   Editable Username Greeting
+   ============================================================ */
+.editable-name {
+  border-bottom: 2px dashed var(--color-accent);
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  outline: none;
+  display: inline-block;
+}
+
+.editable-name:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.light-theme .editable-name:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.editable-name:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+body.light-theme .editable-name:focus {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.clock-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+body.light-theme .task-item,
+body.light-theme .link-item {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.task-item,
+.link-item {
+  transition: background-color 0.3s ease;
 }

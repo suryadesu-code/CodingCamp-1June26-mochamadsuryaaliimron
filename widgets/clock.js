@@ -6,6 +6,26 @@ let _containerEl = null;
 let _timeEl = null;
 let _dateEl = null;
 let _intervalId = null;
+let _greetingPrefixEl = null;
+let _nameEl = null;
+
+function getGreetingPrefix(date) {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) {
+    return 'Good morning';
+  } else if (hour >= 12 && hour < 17) {
+    return 'Good afternoon';
+  } else if (hour >= 17 && hour < 22) {
+    return 'Good evening';
+  } else {
+    return 'Good night';
+  }
+}
+
+function getSavedUsername() {
+  const name = localStorage.getItem('dashboard_username');
+  return name && name.trim() ? name.trim() : 'Guest';
+}
 
 /**
  * Format a Date object as a zero-padded "HH:MM:SS" string.
@@ -39,6 +59,13 @@ function tick() {
   const now = new Date();
   if (_timeEl) _timeEl.textContent = formatTime(now);
   if (_dateEl) _dateEl.textContent = formatDate(now);
+  
+  if (_greetingPrefixEl) {
+    const prefix = getGreetingPrefix(now);
+    if (_greetingPrefixEl.textContent !== prefix) {
+      _greetingPrefixEl.textContent = prefix;
+    }
+  }
 }
 
 export const ClockWidget = {
@@ -51,7 +78,43 @@ export const ClockWidget = {
 
     // Build DOM structure
     const heading = document.createElement('h2');
-    heading.textContent = 'Clock';
+    heading.className = 'clock-heading';
+
+    _greetingPrefixEl = document.createElement('span');
+    _greetingPrefixEl.className = 'greeting-prefix';
+
+    const commaText = document.createTextNode(', ');
+
+    _nameEl = document.createElement('span');
+    _nameEl.className = 'editable-name';
+    _nameEl.setAttribute('contenteditable', 'true');
+    _nameEl.setAttribute('spellcheck', 'false');
+    _nameEl.textContent = getSavedUsername();
+
+    // Prevent enter key from inserting newlines and trigger blur instead
+    _nameEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        _nameEl.blur();
+      }
+    });
+
+    // Save on blur, restore fallback if empty
+    _nameEl.addEventListener('blur', () => {
+      let name = _nameEl.textContent.trim();
+      if (!name) {
+        name = 'Guest';
+        _nameEl.textContent = name;
+      }
+      localStorage.setItem('dashboard_username', name);
+    });
+
+    const exclText = document.createTextNode('!');
+
+    heading.appendChild(_greetingPrefixEl);
+    heading.appendChild(commaText);
+    heading.appendChild(_nameEl);
+    heading.appendChild(exclText);
 
     _timeEl = document.createElement('span');
     _timeEl.className = 'clock-time';

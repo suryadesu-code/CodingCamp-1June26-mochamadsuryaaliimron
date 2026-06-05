@@ -42,6 +42,12 @@ export function validateDescription(desc) {
   if (trimmed.length > 500) {
     return { valid: false, error: 'Task description must be 500 characters or fewer.' };
   }
+  const isDuplicate = tasks.some(
+    (task) => task.description.trim().toLowerCase() === trimmed.toLowerCase()
+  );
+  if (isDuplicate) {
+    return { valid: false, error: 'Task already exists.' };
+  }
   return { valid: true };
 }
 

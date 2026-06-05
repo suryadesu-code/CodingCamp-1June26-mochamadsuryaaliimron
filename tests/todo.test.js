@@ -73,4 +73,17 @@ describe('To-Do List widget', () => {
   test.todo('completed task has task--completed CSS class (Task 10.2)');
   test.todo('empty list shows empty-state message (Task 10.3)');
   test.todo('whitespace form input shows inline error (Task 10.4)');
+
+  test('rejects duplicate task descriptions (case-insensitive)', () => {
+    expect(addTask('Buy milk')).toBe(true);
+    // Exact duplicate
+    expect(addTask('Buy milk')).toBe(false);
+    // Duplicate with different casing
+    expect(addTask('buy MILK')).toBe(false);
+    // Duplicate with leading/trailing whitespaces
+    expect(addTask('  Buy milk  ')).toBe(false);
+    // Unique task should still be added
+    expect(addTask('Buy bread')).toBe(true);
+    expect(tasks.length).toBe(2);
+  });
 });
