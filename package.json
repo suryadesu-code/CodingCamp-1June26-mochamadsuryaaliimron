@@ -1,0 +1,26 @@
+{
+  "name": "codingcamp-1june26-mochamadsuryaaliimron",
+  "version": "1.0.0",
+  "description": "Miniproject CodingCamp Revou Mochamad Surya Ali Imron",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest --run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suryadesu-code/CodingCamp-1June26-mochamadsuryaaliimron.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/suryadesu-code/CodingCamp-1June26-mochamadsuryaaliimron/issues"
+  },
+  "homepage": "https://github.com/suryadesu-code/CodingCamp-1June26-mochamadsuryaaliimron#readme",
+  "devDependencies": {
+    "fast-check": "^4.8.0",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.8"
+  }
+}
